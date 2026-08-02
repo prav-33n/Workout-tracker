@@ -21,6 +21,7 @@ workoutForm.addEventListener('submit', function(event) {
     workoutForm.reset();
 
     console.log("Current Workouts Array:", workoutsArray);
+    renderWorkouts();
 });
 
 function renderWorkouts() {
