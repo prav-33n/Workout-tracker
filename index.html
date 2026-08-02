@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Workout Tracker</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; background: #f4f4f9; }
+        .form-box { background: white; padding: 20px; border-radius: 8px; max-width: 400px; margin-bottom: 20px; }
+        .workout-list { display: flex; flex-direction: column; gap: 10px; max-width: 400px; }
+        .workout-card { background: #fff; padding: 15px; border-left: 5px solid #007bff; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; }
+        .delete-btn { background: #ff4d4d; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h1>🏋️ My Workout Tracker</h1>
+
+    <div class="form-box">
+        <h3>Add New Exercise</h3>
+        <form id="workout-form">
+            <p>
+                <label>Exercise Name:</label><br>
+                <input type="text" id="exercise-name" placeholder="e.g., Bench Press" required>
+            </p>
+            <p>
+                <label>Weight (kg):</label><br>
+                <input type="number" id="exercise-weight" placeholder="0" required>
+            </p>
+            <button type="submit">Add to Routine</button>
+        </form>
+    </div>
+
+    <h2>Today's Routine</h2>
+    <div id="workout-container" class="workout-list">
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
