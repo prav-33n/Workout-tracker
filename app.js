@@ -3,7 +3,7 @@ const exerciseInput = document.getElementById('exercise-name');
 const weightInput = document.getElementById('exercise-weight');
 const workoutContainer = document.getElementById('workout-container');
 
-let workoutsArray = [];
+let workoutsArray = JSON.parse(localStorage.getItem('myWorkouts')) || [];
 workoutForm.addEventListener('submit', function(event) {
     event.preventDefault();
 
@@ -21,7 +21,9 @@ workoutForm.addEventListener('submit', function(event) {
     workoutForm.reset();
 
     console.log("Current Workouts Array:", workoutsArray);
+
     renderWorkouts();
+    saveToStorage();
 });
 
 function renderWorkouts() {
@@ -43,3 +45,18 @@ function renderWorkouts() {
         workoutContainer.appendChild(workoutCard);
     });
 }
+
+function deleteWorkout(idToDelete) {
+    workoutsArray = workoutsArray.filter(function(workout) {
+        return workout.id !== idToDelete;
+    });
+
+    renderWorkouts();
+    saveToStorage();
+}
+
+function saveToStorage() {
+    localStorage.setItem('myWorkouts', JSON.stringify(workoutsArray));
+}
+
+
