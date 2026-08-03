@@ -32,7 +32,7 @@ muscleGroupSelect.addEventListener('change', function() {
 workoutForm.addEventListener('submit', function(event) {
     event.preventDefault();
 
-    const exerciseName = exerciseInput.value;
+    const exerciseName = exerciseSelect.value;
     const exerciseTarget= targetInput.value;
     const exerciseSets = setsInput.value;
     const exerciseReps = repsInput.value;
