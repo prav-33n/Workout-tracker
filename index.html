@@ -47,14 +47,18 @@
         
         <label>Reps:</label>
         <input type="number" id="exercise-reps" placeholder="10" style="width: 50px;" required>
-        
-                <label>Target :</label><br>
-                <input type="number" id="exercise-target" placeholder="0" required>
+    
             </p>
             <button type="submit">Add to Routine</button>
         </form>
     </div>
 
+<div style="background: #28a745; color: white; padding: 15px; border-radius: 8px; max-width: 400px; margin-bottom: 20px;">
+    <h4 style="margin: 0; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;">Daily Summary Metrics</h4>
+    <p style="margin: 5px 0 0 0; font-size: 1.5rem; font-weight: bold;">
+        Total Target Reps: <span id="total-volume-display">0</span> reps
+    </p>
+</div>
     <h2>Today's Routine</h2>
     <div id="workout-container" class="workout-list">
 

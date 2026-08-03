@@ -3,12 +3,11 @@ const muscleGroupSelect = document.getElementById('muscle-group-select');
 const exerciseSelect = document.getElementById('exercise-select');
 const setsInput = document.getElementById('exercise-sets');
 const repsInput = document.getElementById('exercise-reps');
-const targetInput = document.getElementById('exercise-target');
 const workoutContainer = document.getElementById('workout-container');
 const timerDisplay = document.getElementById('timer-display');
 const startTimerBtn = document.getElementById('start-timer-btn');
 const resetTimerBtn = document.getElementById('reset-timer-btn');
-
+const totalVolumeDisplay =document.getElementById('total-volume-display');
 let timerInterval = null; 
 let secondsLeft = 90;
 
@@ -39,14 +38,12 @@ workoutForm.addEventListener('submit', function(event) {
     event.preventDefault();
 
     const exerciseName = exerciseSelect.value;
-    const exerciseTarget= targetInput.value;
     const exerciseSets = setsInput.value;
     const exerciseReps = repsInput.value;
 
     const newWorkout = {
         id: Date.now(),
         name: exerciseName,
-        target: exerciseTarget,
         sets: exerciseSets,
         reps: exerciseReps
     };
@@ -62,6 +59,13 @@ workoutForm.addEventListener('submit', function(event) {
 });
 
 function renderWorkouts() {
+     const totalTargetReps = workoutsArray.reduce(function(accumulator, workout) {
+        const exerciseTotal = Number(workout.sets) * Number(workout.reps);
+        return accumulator + exerciseTotal;
+    }, 0);
+
+    totalVolumeDisplay.textContent = totalTargetReps.toLocaleString();
+
     workoutContainer.innerHTML = '';
 
     workoutsArray.forEach(function(workout) {
