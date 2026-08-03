@@ -5,6 +5,12 @@ const setsInput = document.getElementById('exercise-sets');
 const repsInput = document.getElementById('exercise-reps');
 const targetInput = document.getElementById('exercise-target');
 const workoutContainer = document.getElementById('workout-container');
+const timerDisplay = document.getElementById('timer-display');
+const startTimerBtn = document.getElementById('start-timer-btn');
+const resetTimerBtn = document.getElementById('reset-timer-btn');
+
+let timerInterval = null; 
+let secondsLeft = 90;
 
 let workoutsArray = JSON.parse(localStorage.getItem('myWorkouts')) || [];
 
@@ -93,5 +99,41 @@ const exerciseLibrary = {
     back: ["Pull-ups", "Barbell Rows", "Lat Pulldowns", "Deadlifts"],
     legs: ["Squats", "Leg Press", "Lunges", "Romanian Deadlifts"],
     arms: ["Bicep Curls", "Tricep Pushdowns", "Hammer Curls", "Skull Crushers"]
-};
+}
 
+function updateTimerDisplay() {
+    const minutes = Math.floor(secondsLeft / 60);
+    const seconds = secondsLeft % 60;
+    
+    const formattedMinutes = String(minutes).padStart(2, '0');
+    const formattedSeconds = String(seconds).padStart(2, '0');
+    
+    timerDisplay.textContent = `${formattedMinutes}:${formattedSeconds}`;
+}
+
+function startTimer() {
+    if (timerInterval !== null) return;
+
+    timerInterval = setInterval(function() {
+        secondsLeft--;
+        updateTimerDisplay();
+
+        if (secondsLeft <= 0) {
+            clearInterval(timerInterval); 
+            timerInterval = null;
+            alert("⏰ Rest time is up! Get back to lifting!");
+            secondsLeft = 90; 
+            updateTimerDisplay();
+        }
+    }, 1000);
+}
+
+function resetTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    secondsLeft = 90;
+    updateTimerDisplay();
+}
+
+startTimerBtn.addEventListener('click', startTimer);
+resetTimerBtn.addEventListener('click', resetTimer);
