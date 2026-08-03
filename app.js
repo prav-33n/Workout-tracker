@@ -1,6 +1,8 @@
 const workoutForm = document.getElementById('workout-form');
 const exerciseInput = document.getElementById('exercise-name');
-const weightInput = document.getElementById('exercise-weight');
+const setsInput = document.getElementById('exercise-sets');
+const repsInput = document.getElementById('exercise-reps');
+const targetInput = document.getElementById('exercise-target');
 const workoutContainer = document.getElementById('workout-container');
 
 let workoutsArray = JSON.parse(localStorage.getItem('myWorkouts')) || [];
@@ -8,12 +10,16 @@ workoutForm.addEventListener('submit', function(event) {
     event.preventDefault();
 
     const exerciseName = exerciseInput.value;
-    const exerciseWeight = weightInput.value;
+    const exerciseTarget= targetInput.value;
+    const exerciseSets = setsInput.value;
+    const exerciseReps = repsInput.value;
 
     const newWorkout = {
         id: Date.now(),
         name: exerciseName,
-        weight: exerciseWeight
+        target: exerciseTarget,
+        sets: exerciseSets,
+        reps: exerciseReps
     };
 
     workoutsArray.push(newWorkout);
@@ -37,7 +43,7 @@ function renderWorkouts() {
 
         workoutCard.innerHTML = `
             <div>
-                <strong>${workout.name}</strong> - ${workout.weight} kg
+                <strong>${workout.name}</strong>: ${workout.sets} sets × ${workout.reps} reps @ ${workout.target}
             </div>
             <button class="delete-btn" onclick="deleteWorkout(${workout.id})">Delete</button>
         `;
