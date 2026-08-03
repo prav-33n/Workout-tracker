@@ -23,6 +23,23 @@
                 <input type="text" id="exercise-name" placeholder="e.g., Squats" required>
             </p>
             <p>
+    <label>Muscle Group:</label><br>
+    <select id="muscle-group-select">
+        <option value="">-- Choose Category --</option>
+        <option value="chest">Chest</option>
+        <option value="back">Back</option>
+        <option value="legs">Legs</option>
+        <option value="arms">Arms</option>
+    </select>
+</p>
+
+<p>
+    <label>Exercise Name:</label><br>
+    <select id="exercise-select" disabled>
+        <option value="">-- Choose Muscle Group First --</option>
+    </select>
+</p>
+            <p>
         <label>Sets:</label>
         <input type="number" id="exercise-sets" placeholder="3" style="width: 50px;" required>
         

@@ -1,11 +1,34 @@
 const workoutForm = document.getElementById('workout-form');
-const exerciseInput = document.getElementById('exercise-name');
+const muscleGroupSelect = document.getElementById('muscle-group-select');
+const exerciseSelect = document.getElementById('exercise-select');
 const setsInput = document.getElementById('exercise-sets');
 const repsInput = document.getElementById('exercise-reps');
 const targetInput = document.getElementById('exercise-target');
 const workoutContainer = document.getElementById('workout-container');
 
 let workoutsArray = JSON.parse(localStorage.getItem('myWorkouts')) || [];
+
+muscleGroupSelect.addEventListener('change', function() {
+    const selectedCategory = muscleGroupSelect.value;
+
+    exerciseSelect.innerHTML = '<option value="">-- Select Exercise --</option>';
+
+    if (selectedCategory === "") {
+        exerciseSelect.disabled = true;
+        return; 
+    }
+
+    const exercises = exerciseLibrary[selectedCategory];
+
+    exercises.forEach(function(exercise) {
+        const optionTag = document.createElement('option');
+        optionTag.value = exercise;
+        optionTag.textContent = exercise;
+        exerciseSelect.appendChild(optionTag);
+    });
+
+    exerciseSelect.disabled = false;
+});
 workoutForm.addEventListener('submit', function(event) {
     event.preventDefault();
 
@@ -65,4 +88,10 @@ function saveToStorage() {
     localStorage.setItem('myWorkouts', JSON.stringify(workoutsArray));
 }
 
+const exerciseLibrary = {
+    chest: ["Bench Press", "Incline Dumbbell Press", "Chest Flyes", "Push-ups"],
+    back: ["Pull-ups", "Barbell Rows", "Lat Pulldowns", "Deadlifts"],
+    legs: ["Squats", "Leg Press", "Lunges", "Romanian Deadlifts"],
+    arms: ["Bicep Curls", "Tricep Pushdowns", "Hammer Curls", "Skull Crushers"]
+};
 
