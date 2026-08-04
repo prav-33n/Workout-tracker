@@ -366,3 +366,73 @@ async function fetchLiveBroadcast() {
         apiBroadcastCard.style.display = 'block';
     }
 }
+
+
+logCurrentBtn.addEventListener('click', function() {
+
+    if (workoutsArray.length === 0) {
+        alert("❌ Cannot save an empty routine! Add some exercises first.");
+        return;
+    }
+    const today = new Date();
+    const formattedDate = today.toLocaleDateString('en-US', { 
+        weekday: 'short', 
+        month: 'short', 
+        day: 'numeric',
+        year: 'numeric'
+    });
+
+    const historySession = {
+        id: Date.now(),
+        date: formattedDate,
+        exercises: [...workoutsArray]
+    };
+
+    workoutHistoryArray.unshift(historySession);
+
+    localStorage.setItem(`history_${currentUser}`, JSON.stringify(workoutHistoryArray));
+
+    workoutsArray = [];
+    saveToStorage();
+    renderWorkouts();
+
+    renderHistory();
+    alert("🎉 Workout session saved to your history log smoothly!");
+});
+
+function renderHistory() {
+    historyContainer.innerHTML = '';
+
+    if (workoutHistoryArray.length === 0) {
+        historyContainer.innerHTML = `
+            <p style="color: var(--text-muted); font-size: 0.9rem; font-style: italic; text-align: center; margin: 10px 0;">
+                No saved workouts found yet. Finish a session above to log it!
+            </p>
+        `;
+        return;
+    }
+
+    workoutHistoryArray.forEach(function(session) {
+        const sessionWrapper = document.createElement('div');
+        sessionWrapper.style.cssText = "background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px; margin-bottom: 10px;";
+
+        let exercisesHTML = '';
+        session.exercises.forEach(function(ex) {
+            exercisesHTML += `<li style="font-size: 0.85rem; margin-top: 4px; color: var(--text-main);"><strong>${ex.name}</strong>: ${ex.sets} sets × ${ex.reps} reps</li>`;
+        });
+
+        sessionWrapper.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed var(--border-color); padding-bottom: 6px; margin-bottom: 6px;">
+                <span style="font-weight: bold; font-size: 0.85rem; color: var(--accent-blue);">📅 ${session.date}</span>
+                <span style="font-size: 0.75rem; background: var(--border-color); padding: 2px 6px; border-radius: 4px; font-weight: 600;">${session.exercises.length} Movements</span>
+            </div>
+            <ul style="margin: 0; padding-left: 16px;">
+                ${exercisesHTML}
+            </ul>
+        `;
+
+        historyContainer.appendChild(sessionWrapper);
+    });
+}
+
+renderHistory();
