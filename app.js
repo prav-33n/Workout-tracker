@@ -8,6 +8,7 @@ const timerDisplay = document.getElementById('timer-display');
 const startTimerBtn = document.getElementById('start-timer-btn');
 const resetTimerBtn = document.getElementById('reset-timer-btn');
 const totalVolumeDisplay =document.getElementById('total-volume-display');
+const themeToggleBtn = document.getElementById('theme-toggle-btn');
 let timerInterval = null; 
 let secondsLeft = 90;
 
@@ -59,12 +60,12 @@ workoutForm.addEventListener('submit', function(event) {
 });
 
 function renderWorkouts() {
-     const totalTargetReps = workoutsArray.reduce(function(accumulator, workout) {
+     const totalTarget = workoutsArray.reduce(function(accumulator, workout) {
         const exerciseTotal = Number(workout.sets) * Number(workout.reps);
         return accumulator + exerciseTotal;
     }, 0);
 
-    totalVolumeDisplay.textContent = totalTargetReps.toLocaleString();
+    totalVolumeDisplay.textContent = totalTarget.toLocaleString();
 
     workoutContainer.innerHTML = '';
 
@@ -75,8 +76,9 @@ function renderWorkouts() {
         workoutCard.classList.add('workout-card');
 
         workoutCard.innerHTML = `
-            <div>
-                <strong>${workout.name}</strong>: ${workout.sets} sets × ${workout.reps} reps @ ${workout.target}
+         <div class="workout-info">
+                <strong>${workout.name}</strong>
+                <span>${workout.sets} sets × ${workout.reps} reps (Target: ${Number(workout.sets) * Number(workout.reps)} reps)</span>
             </div>
             <button class="delete-btn" onclick="deleteWorkout(${workout.id})">Delete</button>
         `;
@@ -125,7 +127,7 @@ function startTimer() {
         if (secondsLeft <= 0) {
             clearInterval(timerInterval); 
             timerInterval = null;
-            alert("⏰ Rest time is up! Get back to lifting!");
+            alert(" Rest time is up! Get back to exercising!");
             secondsLeft = 90; 
             updateTimerDisplay();
         }
@@ -141,3 +143,22 @@ function resetTimer() {
 
 startTimerBtn.addEventListener('click', startTimer);
 resetTimerBtn.addEventListener('click', resetTimer);
+
+
+const savedTheme = localStorage.getItem('appTheme') || 'light';
+
+document.documentElement.setAttribute('data-theme', savedTheme);
+
+themeToggleBtn.addEventListener('click', function() {
+``
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    let newTheme = 'light';
+
+    if (currentTheme === 'light') {
+        newTheme = 'dark';
+    }
+
+    document.documentElement.setAttribute('data-theme', newTheme);
+    
+    localStorage.setItem('appTheme', newTheme);
+});

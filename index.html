@@ -3,62 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <title>My Workout Tracker</title>
-    <style>
-    </style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="app-container">
+    <div style="display: flex; justify-content: flex;">
+<button type="button" id="theme-toggle-btn" class="btn-secondary" style="width: auto; padding: 6px 12px; margin: 0; font-size: 0.85rem; border-radius: 20px;">
+     Switch Theme
+</button>
 
-    <h1> My Workout Tracker</h1>
+    </div>
+     <h1> FitnessTracker</h1>
 
-    <div class="form-box"></div>
-<div class="form-box" style="background: #eef2f7; border: 1px solid #ccd4e0;">
-    <h3> Rest Timer</h3>
-    <div style="font-size: 2rem; font-weight: bold; margin-bottom: 10px;" id="timer-display">01:30</div>
-    <button type="button" id="start-timer-btn">Start 90s Rest</button>
-    <button type="button" id="reset-timer-btn" style="background: #6c757d; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">Reset</button>
-</div>
+    <div class="dashboard-card metrics-card">
+        <h4>Daily Summary Metrics</h4>
+        <p>Total Target: <span id="total-volume-display">0</span> </p>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>⏱ Rest Timer</h3>
+        <div style
+        <div class="timer-text" id="timer-display">01:30</div>
+        <button type="button" id="start-timer-btn">Start 90s Rest</button>
+        <button type="button" id="reset-timer-btn" class="btn-secondary">Reset</button>
+    </div>
+
+    <div class="dashboard-card">
         <h3>Add New Exercise</h3>
         <form id="workout-form">
-            <p>
-    <label>Muscle Group:</label><br>
-    <select id="muscle-group-select">
-        <option value="">-- Choose Category --</option>
-        <option value="chest">Chest</option>
-        <option value="back">Back</option>
-        <option value="legs">Legs</option>
-        <option value="arms">Arms</option>
-    </select>
-</p>
+            <div class="form-group">
+                <label>Muscle Group</label>
+                <select id="muscle-group-select" class="input-field">
+                    <option value="">-- Choose Category --</option>
+                    <option value="chest">Chest</option>
+                    <option value="back">Back</option>
+                    <option value="legs">Legs</option>
+                    <option value="arms">Arms</option>
+                </select>
+            </div>
 
-<p>
-    <label>Exercise Name:</label><br>
-    <select id="exercise-select" disabled>
-        <option value="">-- Choose Muscle Group First --</option>
-    </select>
-</p>
-            <p>
-        <label>Sets:</label>
-        <input type="number" id="exercise-sets" placeholder="3" style="width: 50px;" required>
-        
-        <label>Reps:</label>
-        <input type="number" id="exercise-reps" placeholder="10" style="width: 50px;" required>
-    
-            </p>
-            <button type="submit">Add to Routine</button>
+            <div class="form-group">
+                <label>Exercise Name</label>
+                <select id="exercise-select" class="input-field" disabled>
+                    <option value="">-- Choose Muscle Group First --</option>
+                </select>
+            </div>
+
+            <div class="input-row">
+                <div class="form-group" style="flex: 1;">
+                    <label>Sets</label>
+                    <input type="number" id="exercise-sets" class="input-field" placeholder="3" required>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>Reps</label>
+                    <input type="number" id="exercise-reps" class="input-field" placeholder="10" required>
+                </div>
+            </div>
+            
+            <button type="submit" style="margin-top: 4px;">Add to Routine</button>
         </form>
     </div>
 
-<div style="background: #28a745; color: white; padding: 15px; border-radius: 8px; max-width: 400px; margin-bottom: 20px;">
-    <h4 style="margin: 0; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;">Daily Summary Metrics</h4>
-    <p style="margin: 5px 0 0 0; font-size: 1.5rem; font-weight: bold;">
-        Total Target Reps: <span id="total-volume-display">0</span> reps
-    </p>
-</div>
-    <h2>Today's Routine</h2>
-    <div id="workout-container" class="workout-list">
-
+    <div>
+        <div class="workout-list-header">Today's Routine</div>
+        <div id="workout-container">
+        </div>
     </div>
+</div>
 
-    <script src="app.js"></script>
-</body>
-</html>
+<script src="app.js"></script>
+    
