@@ -155,3 +155,12 @@ themeToggleBtn.addEventListener('click', () => {
 renderWorkouts();
 renderHistory();
 fetchLiveBroadcast();
+
+logoutBtn.addEventListener('click', function() {
+    const confirmLogout = confirm("Are you sure you want to securely log out of your session?");
+    if (!confirmLogout) return;
+
+    localStorage.removeItem('currentUser');
+
+    window.location.reload(); 
+});
