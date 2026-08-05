@@ -196,7 +196,7 @@ themeToggleBtn.addEventListener('click', function() {
 logoutBtn.addEventListener('click', function() {
     if (confirm("Log out of session?")) {
         localStorage.removeItem('currentUser');
-        window.location.href = 'login.html';
+        window.location.href = 'index.html';
     }
 });
 
