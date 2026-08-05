@@ -14,7 +14,6 @@ authForm.addEventListener('submit', function(event) {
     let userDatabase = JSON.parse(localStorage.getItem('userDatabase')) || [];
 
     if (authMode === 'signup') {
-
         if (userDatabase.find(u => u.email === email)) {
             alert("❌ This email is already registered!");
             return;
@@ -23,7 +22,6 @@ authForm.addEventListener('submit', function(event) {
         localStorage.setItem('userDatabase', JSON.stringify(userDatabase));
         alert("🎉 Registration complete! Logging you in...");
     } else {
-
         if (!userDatabase.find(u => u.email === email && u.password === password)) {
             alert("❌ Invalid email or password.");
             return;
@@ -31,7 +29,6 @@ authForm.addEventListener('submit', function(event) {
     }
 
     localStorage.setItem('currentUser', email);
-
     window.location.href = 'dashboard.html';
 });
 
