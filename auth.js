@@ -7,9 +7,33 @@ const authToggleMode = document.getElementById('auth-toggle-mode');
 
 let authMode = 'login';
 
-if (localStorage.getItem('currentUser')) {
+authForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+    const email = authEmail.value.trim();
+    const password = authPassword.value;
+    let userDatabase = JSON.parse(localStorage.getItem('userDatabase')) || [];
+
+    if (authMode === 'signup') {
+
+        if (userDatabase.find(u => u.email === email)) {
+            alert("❌ This email is already registered!");
+            return;
+        }
+        userDatabase.push({ email, password });
+        localStorage.setItem('userDatabase', JSON.stringify(userDatabase));
+        alert("🎉 Registration complete! Logging you in...");
+    } else {
+
+        if (!userDatabase.find(u => u.email === email && u.password === password)) {
+            alert("❌ Invalid email or password.");
+            return;
+        }
+    }
+
+    localStorage.setItem('currentUser', email);
+
     window.location.href = 'dashboard.html';
-}
+});
 
 authToggleMode.addEventListener('click', function() {
     if (authMode === 'login') {
@@ -23,32 +47,4 @@ authToggleMode.addEventListener('click', function() {
         authSubmitBtn.textContent = 'Login';
         authToggleMode.textContent = 'Need an account? Sign Up';
     }
-});
-
-authForm.addEventListener('submit', function(event) {
-    event.preventDefault();
-    const email = authEmail.value.trim();
-    const password = authPassword.value;
-
-    let userDatabase = JSON.parse(localStorage.getItem('userDatabase')) || [];
-
-    if (authMode === 'signup') {
-        const userExists = userDatabase.find(user => user.email === email);
-        if (userExists) {
-            alert("❌ This email is already registered!");
-            return;
-        }
-        userDatabase.push({ email: email, password: password });
-        localStorage.setItem('userDatabase', JSON.stringify(userDatabase));
-        alert("🎉 Registration complete! Logging you in...");
-    } else {
-        const user = userDatabase.find(user => user.email === email && user.password === password);
-        if (!user) {
-            alert("❌ Invalid email or password combination.");
-            return;
-        }
-    }
-
-    localStorage.setItem('currentUser', email);
-    window.location.href = 'dashboard.html';
 });

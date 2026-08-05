@@ -5,90 +5,268 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fitness Tracker Dashboard</title>
     
-    <link rel="stylesheet" href="style.css"> 
+    <script>
+        
+        if (!localStorage.getItem('currentUser')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+
+    <style>
+
+        :root {
+            --bg-primary: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --border-color: #e2e8f0;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (min-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr 1.2fr;
+            }
+        }
+
+
+        .dashboard-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .dashboard-card h3 {
+            margin: 0 0 16px 0;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+        .input-row {
+            display: flex;
+            gap: 12px;
+        }
+        .input-field {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            box-sizing: border-box;
+        }
+
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            background-color: var(--accent-blue);
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .btn-secondary {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            border: 1px solid var(--border-color);
+        }
+        [data-theme="dark"] .btn-secondary {
+            background-color: #334155;
+            color: #f8fafc;
+        }
+
+        .timer-text {
+            font-size: 2.8rem;
+            font-weight: 800;
+            text-align: center;
+            margin: 10px 0 16px 0;
+        }
+
+
+        .workout-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .workout-info span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        .delete-btn {
+            width: auto;
+            padding: 6px 12px;
+            background-color: #fef2f2;
+            color: var(--accent-red);
+            font-size: 0.85rem;
+            border-radius: 8px;
+        }
+    </style>
 </head>
 <body>
 
-<div class="app-container">
-    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-        <button type="button" id="logout-btn" style="width: auto; padding: 6px 12px; background-color: #fee2e2; color: #ef4444; border-radius: 20px;">
-            🚪 Log Out
-        </button>
-        <button type="button" id="theme-toggle-btn" class="btn-secondary" style="width: auto; padding: 6px 12px; margin: 0; font-size: 0.85rem; border-radius: 20px;">
-            🌓 Switch Theme
-        </button>
-    </div>
-
-    <h1>🏋️ FitnessTracker</h1>
-
-    <div id="api-broadcast-card" class="dashboard-card" style="background: #eff6ff; border-color: #bfdbfe; display: none;">
-        <h4 style="margin: 0; color: #1e40af; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em;">📡 Today's Coach Broadcast</h4>
-        <p id="api-broadcast-text" style="margin: 6px 0 0 0; font-style: italic; color: #1e3a8a; font-size: 0.95rem;">⏳ Connecting to public broadcast stream...</p>
-    </div>
-
-    <div class="dashboard-card">
-        <h3>⏱️ Rest Timer</h3>
-        <div class="timer-text" id="timer-display">01:30</div>
-        <button type="button" id="start-timer-btn">Start 90s Rest</button>
-        <button type="button" id="reset-timer-btn" class="btn-secondary">Reset</button>
-    </div>
-
-    <div class="dashboard-card">
-        <h3>Add New Exercise</h3>
-        <form id="workout-form">
-            <div class="form-group">
-                <label>Muscle Group</label>
-                <select id="muscle-group-select" class="input-field">
-                    <option value="">-- Choose Category --</option>
-                    <option value="chest">Chest</option>
-                    <option value="back">Back</option>
-                    <option value="legs">Legs</option>
-                    <option value="arms">Arms</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>Exercise Name</label>
-                <select id="exercise-select" class="input-field" disabled>
-                    <option value="">-- Choose Muscle Group First --</option>
-                </select>
-            </div>
-
-            <div class="input-row">
-                <div class="form-group" style="flex: 1;">
-                    <label>Sets</label>
-                    <input type="number" id="exercise-sets" class="input-field" placeholder="3" required>
-                </div>
-                <div class="form-group" style="flex: 1;">
-                    <label>Reps</label>
-                    <input type="number" id="exercise-reps" class="input-field" placeholder="10" required>
-                </div>
-            </div>
-            <button type="submit" style="margin-top: 4px;">Add to Routine</button>
-        </form>
-    </div>
-
-    <div>
-        <div style="display: flex; justify-content: space-between; align-items: center; margin: 16px 0 8px 0;">
-            <div class="workout-list-header" style="margin: 0;">Today's Routine</div>
-            <button type="button" id="clear-all-btn" style="width: auto; padding: 4px 10px; background-color: #fee2e2; color: #ef4444; font-size: 0.8rem; border-radius: 6px; cursor: pointer; border: none;">
-                🗑️ Clear All
+    <div class="app-container">
+        
+        <div class="header-actions">
+            <button type="button" id="logout-btn" style="width: auto; padding: 6px 12px; margin: 0; background-color: #fee2e2; color: #ef4444; border-radius: 20px; font-size: 0.85rem; font-weight: 600;">
+                🛑 Log Out
+            </button>
+            <h1>🏋️ FitnessTracker</h1>
+            <button type="button" id="theme-toggle-btn" class="btn-secondary" style="width: auto; padding: 6px 12px; margin: 0; border-radius: 20px; font-size: 0.85rem; font-weight: 600;">
+                🌓 Switch Theme
             </button>
         </div>
-        <div id="workout-container"></div>
-    </div>
 
-    <div class="dashboard-card" style="margin-top: 16px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-            <h3 style="margin: 0;">📜 Workout History Log</h3>
-            <button type="button" id="log-current-btn" style="width: auto; padding: 6px 12px; background-color: var(--accent-green); font-size: 0.8rem; border-radius: 8px;">
-                💾 Save Session
-            </button>
-        </div>
-        <div id="history-container"></div>
-    </div>
-</div>
+        <div class="dashboard-grid">
+            
 
-<script src="app.js"></script>
-</body>
-</html>
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                
+            
+                <div class="dashboard-card">
+                    <h3>Add New Exercise</h3>
+                    <form id="workout-form">
+                        <div class="form-group">
+                            <label>Muscle Group</label>
+                            <select id="muscle-group-select" class="input-field">
+                                <option value="">-- Choose Category --</option>
+                                <option value="Chest">Chest</option>
+                                <option value="Back">Back</option>
+                                <option value="Legs">Legs</option>
+                                <option value="Arms">Arms</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            
+                            <label>Exercise Name</label>
+                            <select id="exercise-select" class="input-field" disabled>
+                                <option value="">-- Choose Muscle Group First --</option>
+                            </select>
+                            
+                        </div>
+
+                        <div class="input-row">
+                            <div class="form-group" style="flex: 1;">
+                                <label>Sets</label>
+                                <input type="number" id="exercise-sets" class="input-field" placeholder="3" required>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label>Reps</label>
+                                <input type="number" id="exercise-reps" class="input-field" placeholder="10" required>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" style="margin-top: 4px;">Add to Routine</button>
+                    </form>
+                </div>
+
+        
+                <div class="dashboard-card">
+                    <h3>⏱️ Rest Timer</h3>
+                    <div class="timer-text" id="timer-display">01:30</div>
+                    <button type="button" id="start-timer-btn" style="margin-bottom: 8px;">Start 90s Rest</button>
+                    <button type="button" id="reset-timer-btn" class="btn-secondary">Reset</button>
+                </div>
+
+            </div>
+
+            <html style="display: flex; flex-direction: column; gap: 20px;">
+                
+
+                <div id="api-broadcast-card" class="dashboard-card" style="background: #eff6ff; border-color: #bfdbfe; display: none;">
+                    <h4 style="margin: 0; color: #1e40af; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em;">📡 Today's Coach Broadcast</h4>
+                    <p id="api-broadcast-text" style="margin: 6px 0 0 0; font-style: italic; color: #1e3a8a; font-size: 0.95rem;">⏳ Connecting to public broadcast stream...</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <h3 style="margin: 0;">📋 Today's Routine</h3>
+                        <button type="button" id="clear-all-btn" style="width: auto; padding: 4px 10px; background-color: #fee2e2; color: #ef4444; font-size: 0.8rem; border-radius: 6px; cursor: pointer; border: none; font-weight: 600;">
+                            🗑️ Clear All
+                        </button>
+                    </div>
+                    <div id="workout-container">
+                
+                    </div>
+                </div>
+
+                <body class="dashboard-card">
+    <script src="app.js"></script>
+                </body>
+                </html>

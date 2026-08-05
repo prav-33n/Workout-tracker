@@ -8,25 +8,15 @@
     --accent-red: #ef4444;
     --border-color: #e2e8f0;
 }
+
 [data-theme="dark"] {
-    --bg-primary: #0f172a;     
-    --card-bg: #1e293b;        
-    --text-main: #f8fafc;      
-    --text-muted: #94a3b8;     
-    --border-color: #334155;   
+    --bg-primary: #0f172a;
+    --card-bg: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
 }
 
-[data-theme="dark"] .btn-secondary {
-    background-color: #334155;
-    color: #f8fafc;
-}
-[data-theme="dark"] .timer-preset-btn {
-    background-color: #334155 !important;
-    color: #f8fafc !important;
-}
-[data-theme="dark"] .timer-preset-btn[style*="background: #2563eb"] {
-    background-color: #2563eb !important;
-}
 body {
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     margin: 0;
@@ -35,59 +25,43 @@ body {
     color: var(--text-main);
     display: flex;
     justify-content: center;
+    min-height: 100vh;
+    box-sizing: border-box;
 }
 
 .app-container {
     width: 100%;
-    max-width: 480px;
+    max-width: 1000px;
     display: flex;
     flex-direction: column;
     gap: 16px;
 }
 
-h1 {
-    font-size: 1.8rem;
-    font-weight: 800;
-    margin: 10px 0 5px 0;
-    text-align: center;
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+@media (min-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr 1.2fr;
+    }
 }
 
 .dashboard-card {
     background: var(--card-bg);
     border-radius: 16px;
-    padding: 20px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    padding: 24px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
     border: 1px solid var(--border-color);
-}
-
-.dashboard-card h3 {
-    margin: 0 0 16px 0;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--text-main);
-}
-
-.metrics-card {
-    background: linear-gradient(135deg, #059669, #10b981);
-    color: white;
-    border: none;
-}
-.metrics-card h4 {
-    margin: 0;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    opacity: 0.9;
-}
-.metrics-card p {
-    margin: 6px 0 0 0;
-    font-size: 1.6rem;
-    font-weight: 800;
 }
 
 .form-group {
     margin-bottom: 14px;
 }
+
 .form-group label {
     display: block;
     font-size: 0.85rem;
@@ -95,23 +69,21 @@ h1 {
     color: var(--text-muted);
     margin-bottom: 6px;
 }
+
 .input-row {
     display: flex;
     gap: 12px;
 }
+
 .input-field {
     width: 100%;
     padding: 10px 14px;
     border-radius: 10px;
     border: 1px solid var(--border-color);
-    background-color: #fff;
+    background-color: var(--card-bg);
+    color: var(--text-main);
     font-size: 0.95rem;
     box-sizing: border-box;
-    transition: border-color 0.2s;
-}
-.input-field:focus {
-    outline: none;
-    border-color: var(--accent-blue);
 }
 
 button {
@@ -124,31 +96,15 @@ button {
     font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
-    transition: opacity 0.2s;
 }
-button:hover {
-    opacity: 0.9;
-}
+
+button:hover { opacity: 0.9; }
+
 .btn-secondary {
-    background-color: #f1f5f9;
+    background-color: var(--border-color);
     color: var(--text-main);
-    border: 1px solid var(--border-color);
-    margin-top: 8px;
 }
 
-.timer-text {
-    font-size: 2.8rem;
-    font-weight: 800;
-    text-align: center;
-    margin: 10px 0 16px 0;
-    font-variant-numeric: tabular-nums; /* Prevents text from shifting sizes */
-}
-
-.workout-list-header {
-    font-size: 1.1rem;
-    font-weight: 700;
-    margin: 10px 0 4px 0;
-}
 .workout-card {
     background: var(--card-bg);
     border-radius: 12px;
@@ -158,43 +114,11 @@ button:hover {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
-}
-.workout-info strong {
-    color: var(--text-main);
-}
-.workout-info span {
-    display: block;
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    margin-top: 2px;
-}
-.delete-btn {
-    width: auto;
-    padding: 6px 12px;
-    background-color: #fef2f2;
-    color: var(--accent-red);
-    font-size: 0.85rem;
-    border-radius: 8px;
-}
-.delete-btn:hover {
-    background-color: #fee2e2;
 }
 
-.workout-card.completed {
-    background: #f1f5f9;
-    opacity: 0.65;
-    border-color: #cbd5e1;
-    transition: all 0.3s ease;
-}
-
-.workout-card.completed .workout-info strong {
-    text-decoration: line-through;
-    color: var(--text-muted);
-}
-
-[data-theme="dark"] .workout-card.completed {
-    background: #0f172a;
-    border-color: #1e293b;
-    opacity: 0.45;
+.timer-text {
+    font-size: 2.8rem;
+    font-weight: 800;
+    text-align: center;
+    margin: 10px 0 16px 0;
 }
